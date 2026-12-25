@@ -77,7 +77,7 @@ if (compatibility.baselines.some((item) => item.compatible !== true)) {
 const supply = json("api/supply-chain-v1.json");
 const platform = supply.directDependencies?.find((item) => item.name === "yanxu-platform");
 const data = supply.directDependencies?.find((item) => item.name === "言据");
-if (supply.format !== 1 || supply.package !== "yanxu-ui" || supply.lock?.generator !== "1.1.9") {
+if (supply.format !== 1 || supply.package !== "yanxu-ui" || supply.lock?.generator !== "1.2.1") {
   fail("供应链报告格式、包名或最低锁生成器不一致");
 }
 if (platform?.version !== "1.0.0" || platform.revision !== "9b6bce794a2e23fba04340f762e3d8f49a2724ff" || platform.nativeAbi !== 2) {
@@ -113,7 +113,7 @@ if (JSON.stringify(integrations) !== JSON.stringify(expectedIntegrations)) {
 }
 
 const manifest = text("言序.toml");
-if (!/^言序 = ">=1\.1\.9"$/m.test(manifest) ||
+if (!/^言序 = ">=1\.2\.1"$/m.test(manifest) ||
     !/^言台 = .*修订 = "v1\.0\.0".*版 = "\^1\.0"/m.test(manifest) ||
     !/^言据 = .*修订 = "765d9dd623db901a3e71aa4759dbcd77563cb3a9".*版 = "\^1\.1"/m.test(manifest)) {
   fail("清单工具链或依赖约束不一致");
@@ -121,7 +121,7 @@ if (!/^言序 = ">=1\.1\.9"$/m.test(manifest) ||
 
 const workflow = text(".github/workflows/ci.yml");
 for (const marker of [
-  "ref: v1.1.9", "ref: v1.1.20", "发布候选演练", "YANXU_MAX_STEPS=100000000",
+  "ref: v1.2.1", "发布候选演练", "YANXU_MAX_STEPS=100000000",
   "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-apple-darwin",
   "aarch64-apple-darwin", "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc",
 ]) {
@@ -175,7 +175,7 @@ const report = {
     accessibility: "1.0",
     drawing: "1.1",
   },
-  toolchains: { minimum: "1.1.9", release: "1.1.20" },
+  toolchains: { minimum: "1.2.1", release: "1.2.1" },
   targets,
   gates: {
     unitSuites: tests.length,

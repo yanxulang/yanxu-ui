@@ -2,7 +2,7 @@
   "format": 1,
   "contract": "yanxu-ui-1.0",
   "publicApi": {
-    "sha256": "60596fd0f1c6e4a89cb44acd6109fe40945d386fa617d8f562ee8e8486c1a228",
+    "sha256": "38829fc88c379eedf62d821d2edbf86f90362c8a9ded05d6a49d6106fc193931",
     "declarations": 30,
     "classes": 23,
     "functions": 7,
@@ -10,7 +10,7 @@
     "methods": 375
   },
   "compatibility": {
-    "reportSha256": "b893e06553df00685360c492d96aeae2013ef932a498b40a8c6b413af696e92e",
+    "reportSha256": "58c19645b9eac646e177e1da13b45b6efcd78bbe9069c9e9f8de24e99f1e6b22",
     "baselines": [
       "0.1.0",
       "0.1.1",
@@ -27,7 +27,7 @@
     "allCompatible": true
   },
   "supplyChain": {
-    "reportSha256": "4bd6549c3da0aa4248aa486018535be0d9546dda57ccbf0b0d467664ef43d8c2",
+    "reportSha256": "95811afab65d19bfafa9a01492d02246ca38136085af5a58df7bb15d6dcc8a1b",
     "platform": {
       "version": "1.0.0",
       "revision": "9b6bce794a2e23fba04340f762e3d8f49a2724ff",
@@ -46,8 +46,8 @@
     "drawing": "1.1"
   },
   "toolchains": {
-    "minimum": "1.1.9",
-    "release": "1.1.20"
+    "minimum": "1.2.1",
+    "release": "1.2.1"
   },
   "targets": [
     "x86_64-unknown-linux-gnu",

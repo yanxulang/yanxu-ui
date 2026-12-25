@@ -37,12 +37,85 @@ for (let index = 2; index < process.argv.length; index += 1) {
 
 if (!options.current || options.baselines.length === 0) usage();
 
+function normalizeType(value, display) {
+  if (typeof display === "string") return display;
+  if (typeof value === "string") return value;
+  return value ?? "";
+}
+
+function normalizeLinkName(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === "string") return value;
+  const segments = value?.source?.segments;
+  if (Array.isArray(segments) && segments.length > 0) {
+    return segments.at(-1);
+  }
+  if (typeof value?.target?.name === "string") {
+    return value.target.name;
+  }
+  return null;
+}
+
+function normalizeParameter(parameter) {
+  return {
+    name: parameter.name,
+    type: normalizeType(parameter.type, parameter.display_type),
+  };
+}
+
+function normalizeField(field) {
+  return {
+    ...field,
+    type: normalizeType(field.type, field.display_type),
+    readonly: Boolean(field.readonly),
+    static: Boolean(field.static),
+  };
+}
+
+function normalizeCallable(item) {
+  return {
+    ...item,
+    static: Boolean(item.static),
+    async: Boolean(item.async),
+    parameters: (item.parameters ?? []).map(normalizeParameter),
+    result: normalizeType(item.result, item.display_result),
+  };
+}
+
+function normalizeDeclaration(declaration) {
+  const kind = declaration.kind ?? declaration.declaration_kind;
+  if (kind === "function") {
+    return { ...normalizeCallable(declaration), kind };
+  }
+  if (kind === "class") {
+    return {
+      ...declaration,
+      kind,
+      superclass: normalizeLinkName(declaration.superclass),
+      protocols: (declaration.protocols ?? [])
+        .map(normalizeLinkName)
+        .filter((item) => typeof item === "string" && item.length > 0),
+      fields: (declaration.fields ?? []).map(normalizeField),
+      methods: (declaration.methods ?? []).map(normalizeCallable),
+    };
+  }
+  return {
+    ...declaration,
+    kind,
+    type: normalizeType(declaration.type, declaration.display_type),
+  };
+}
+
 function loadApi(file) {
   const raw = fs.readFileSync(file);
-  const value = JSON.parse(raw.toString("utf8"));
-  if (!value || !Array.isArray(value.declarations)) {
+  const parsed = JSON.parse(raw.toString("utf8"));
+  if (!parsed || !Array.isArray(parsed.declarations)) {
     throw new Error(`${file} 不是有效的 API JSON`);
   }
+  const value = {
+    ...parsed,
+    declarations: parsed.declarations.map(normalizeDeclaration),
+  };
   return {
     raw,
     value,
