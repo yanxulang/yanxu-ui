@@ -44,22 +44,14 @@ jobs:
           sudo apt-get -o Acquire::Retries=5 -o Acquire::ForceIPv4=true install -y \
             libfontconfig1 libwayland-client0 libxkbcommon0 libxkbcommon-x11-0 \
             libx11-6 xvfb
-      - name: 检出言序 1.1.9 工具链
+      - name: 检出言序 1.2.1 工具链
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           repository: YanXuLang/yanxu
           path: target/yanxu-core
-          ref: v1.1.9
-      - name: 构建言序 1.1.9
-        run: cargo build --manifest-path target/yanxu-core/Cargo.toml --locked --bin yanxu
-      - name: 检出言序 1.1.20 发布工具链
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          repository: YanXuLang/yanxu
-          path: target/yanxu-release
-          ref: v1.1.20
-      - name: 构建言序 1.1.20 发布工具链
-        run: cargo build --manifest-path target/yanxu-release/Cargo.toml --locked --bin yanxu
+          ref: v1.2.1
+      - name: 构建言序 1.2.1（Release）
+        run: cargo build --manifest-path target/yanxu-core/Cargo.toml --release --locked --bin yanxu
       - name: 核对原生架构
         shell: bash
         env:
@@ -71,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           "$core" 包 更新 .
           "$core" 包 更新 examples
           if [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -83,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           find src tests integration examples -type f -name '*.yx' -print0 | \
             while IFS= read -r -d '' file; do
               "$core" 格 "$file" > "$RUNNER_TEMP/formatted.yx"
@@ -95,7 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           # 言台 1.0 六目标包冷加载计入单卷耗时；保持 30 秒硬上限以区分慢启动与挂起。
           "$core" 试 tests --超时 30000
           "$core" 字节 integration/控件树集成.yx
@@ -114,7 +106,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           mkdir -p "$RUNNER_TEMP/build"
           "$core" 编 . --release -o "$RUNNER_TEMP/build/yanxu-ui.yxb"
           find examples -maxdepth 1 -type f -name '*.yx' -print0 | sort -z | \
@@ -130,7 +122,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-release/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           isolated="$RUNNER_TEMP/current-ui"
           archive="$RUNNER_TEMP/current-ui.tar"
           if [[ "$RUNNER_OS" == "Windows" ]]; then
@@ -149,14 +141,14 @@ jobs:
           else
             "$core" 行 "$RUNNER_TEMP/build/自动关闭冒烟.yxb"
           fi
-          printf 'runtime=1.1.20\ntarget=%s\n' "$EXPECTED_TARGET" \
+          printf 'runtime=1.2.1\ntarget=%s\n' "$EXPECTED_TARGET" \
             > "$RUNNER_TEMP/build/自动关闭冒烟.yxb.runtime"
       - name: 真实原生窗口与整帧提交冒烟
         shell: bash
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          core="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          core="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           if [[ "$RUNNER_OS" == "Linux" ]]; then
             xvfb-run -a "$core" 字节 integration/真实窗口.yx
             xvfb-run -a "$core" 字节 integration/叠层窗口.yx
@@ -175,7 +167,7 @@ jobs:
         run: |
           set -euo pipefail
           suffix=""; if [[ "$RUNNER_OS" == "Windows" ]]; then suffix=".exe"; fi
-          export YANXU_BIN="$GITHUB_WORKSPACE/target/yanxu-core/target/debug/yanxu$suffix"
+          export YANXU_BIN="$GITHUB_WORKSPACE/target/yanxu-core/target/release/yanxu$suffix"
           sh scripts/verify-api.sh
           sh scripts/check-boundary.sh
           node scripts/check-doc-links.mjs
@@ -224,7 +216,7 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: target/yanxu-current
-          ref: v1.1.20
+          ref: v1.2.1
       - name: 构建当前言序工具链
         run: cargo build --manifest-path target/yanxu-current/Cargo.toml --locked --bin yanxu
       - name: 验证当前工具链的源码、测试与构建
@@ -263,12 +255,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - name: 检出言序 1.1.20 发布工具链
+      - name: 检出言序 1.2.1 发布工具链
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           repository: YanXuLang/yanxu
           path: target/yanxu-performance
-          ref: v1.1.20
+          ref: v1.2.1
       - name: 构建 Release 工具链
         run: cargo build --manifest-path target/yanxu-performance/Cargo.toml --release --locked --bin yanxu
       - name: 运行言界性能预算
@@ -372,7 +364,7 @@ jobs:
             test -f "$candidate/build/自动关闭冒烟.yxb.runtime"
             test "$(wc -l < "$candidate/build/SHA256SUMS" | tr -d ' ')" -eq 16
             grep -F "target = \"$target\"" "$candidate/root/言序.lock"
-            grep -Fx 'runtime=1.1.20' "$candidate/build/自动关闭冒烟.yxb.runtime"
+            grep -Fx 'runtime=1.2.1' "$candidate/build/自动关闭冒烟.yxb.runtime"
             grep -Fx "target=$target" "$candidate/build/自动关闭冒烟.yxb.runtime"
             mkdir -p "$stage/locks/$target/examples"
             mkdir -p "$stage/build/targets/$target"

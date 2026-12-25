@@ -99,7 +99,7 @@ if (dataManifest.包 !== "言据" || dataManifest.修订 !== "765d9dd623db901a3e
 const target = lock.match(/^target\s*=\s*"([^"]+)"$/m)?.[1] ?? "";
 const generator = lock.match(/^generator\s*=\s*"([^"]+)"$/m)?.[1] ?? "";
 if (!target) fail("锁文件缺少目标");
-if (generator !== "1.1.9") fail(`公开锁必须由最低工具链 1.1.9 生成，当前为 ${generator}`);
+if (generator !== "1.2.1") fail(`公开锁必须由最低工具链 1.2.1 生成，当前为 ${generator}`);
 
 const packages = lock
   .split(/\n\[\[package\]\]\n/)

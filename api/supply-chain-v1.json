@@ -35,9 +35,9 @@
     }
   ],
   "lock": {
-    "target": "aarch64-apple-darwin",
-    "generator": "1.1.9",
-    "sha256": "bc6dd21fb3986466fbdbb0da52eb785a7bc24fdbc00b57a342ffd1844fb38437"
+    "target": "x86_64-unknown-linux-gnu",
+    "generator": "1.2.1",
+    "sha256": "59c835e5bc6adfbe7a4543cf09cd5e234bd49fb4529fb944a71d5372e4c783f1"
   },
   "sourcePackageImports": [
     "言据",

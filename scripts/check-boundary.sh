@@ -11,8 +11,8 @@ for token in Win32 HWND AppKit NSWindow Cocoa Wayland X11 Direct2D DirectWrite C
 done
 
 test "$(find "$root/examples" -type f -name '*.yx' | wc -l | tr -d ' ')" -eq 15
-test "$(grep -c '^公 类 ' "$root/src/主.yx")" -ge 16
-grep -F '引「包:言台」' "$root/src/主.yx" >/dev/null
+test "$(grep -R --include='*.yx' '^公 类 ' "$root/src" | wc -l | tr -d ' ')" -ge 16
+grep -R -F --include='*.yx' '引「包:言台」' "$root/src" >/dev/null
 grep -F '引「包:言据」' "$root/src/样式/配置.yx" >/dev/null
 
 if find "$root" \
