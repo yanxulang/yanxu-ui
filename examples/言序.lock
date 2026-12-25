@@ -1,10 +1,10 @@
 lock_version = 2
-manifest_checksum = "e2d39fe4561c0a73a7f012ce456397a5a3a4ed508eee3005efafbfa24ba21be3"
+manifest_checksum = "47b72bd96f655d6e37d6f8a53ca280f401ef2ab808ff746a049427d520bb516f"
 target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-"言界" = "yanxu-ui@1.0.0#a5b4b144f221-abbb9869e67430f9"
+"言界" = "yanxu-ui@1.1.0#a5b4b144f221-d7eb8b994dc784fb"
 
 [root_dev_dependencies]
 
@@ -32,11 +32,11 @@ checksum = "5a6486c035b79b5140cbea8e528bdaa7439f8155072b01780e67c82b4971c751"
 size = 15304688
 
 [[package]]
-id = "yanxu-ui@1.0.0#a5b4b144f221-abbb9869e67430f9"
+id = "yanxu-ui@1.1.0#a5b4b144f221-d7eb8b994dc784fb"
 name = "yanxu-ui"
-version = "1.0.0"
+version = "1.1.0"
 source = "path:.."
-checksum = "abbb9869e67430f9e861f8418dd9693d80653fd5bc1896062a4d90db3223461f"
+checksum = "d7eb8b994dc784fbf40bceaa19733f9a25f56bbb77952441df80297ab55f8987"
 entry = "src/主.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
