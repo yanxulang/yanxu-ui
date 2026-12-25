@@ -2,7 +2,7 @@
   "format": 1,
   "contract": "yanxu-ui-1.0",
   "publicApi": {
-    "sha256": "38829fc88c379eedf62d821d2edbf86f90362c8a9ded05d6a49d6106fc193931",
+    "sha256": "345c9ea0cd6d731755a767fbf9ffa8d0b21ed1765abb6b7df27e93b106abd964",
     "declarations": 30,
     "classes": 23,
     "functions": 7,
@@ -10,7 +10,7 @@
     "methods": 375
   },
   "compatibility": {
-    "reportSha256": "58c19645b9eac646e177e1da13b45b6efcd78bbe9069c9e9f8de24e99f1e6b22",
+    "reportSha256": "7c6dd6d830e601c009a1eaaa8d206dc51ce0a193ee17549180102b180b59fca9",
     "baselines": [
       "0.1.0",
       "0.1.1",
@@ -27,7 +27,7 @@
     "allCompatible": true
   },
   "supplyChain": {
-    "reportSha256": "95811afab65d19bfafa9a01492d02246ca38136085af5a58df7bb15d6dcc8a1b",
+    "reportSha256": "930b5ca557fc83a1113c5d11beb9b3b2b2a6277d9ff2cd93945203be09b62b35",
     "platform": {
       "version": "1.0.0",
       "revision": "9b6bce794a2e23fba04340f762e3d8f49a2724ff",

@@ -37,7 +37,7 @@
   "lock": {
     "target": "x86_64-unknown-linux-gnu",
     "generator": "1.2.1",
-    "sha256": "59c835e5bc6adfbe7a4543cf09cd5e234bd49fb4529fb944a71d5372e4c783f1"
+    "sha256": "0d8c1194ab3096283073b7e6eca80cc0d8196a2abb737635a118cc8d9e3895fb"
   },
   "sourcePackageImports": [
     "言据",
