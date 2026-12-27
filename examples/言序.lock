@@ -4,7 +4,7 @@ target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-"言界" = "yanxu-ui@1.1.0#a5b4b144f221-d7eb8b994dc784fb"
+"言界" = "yanxu-ui@1.1.0#a5b4b144f221-b551e7173227b88f"
 
 [root_dev_dependencies]
 
@@ -32,11 +32,11 @@ checksum = "5a6486c035b79b5140cbea8e528bdaa7439f8155072b01780e67c82b4971c751"
 size = 15304688
 
 [[package]]
-id = "yanxu-ui@1.1.0#a5b4b144f221-d7eb8b994dc784fb"
+id = "yanxu-ui@1.1.0#a5b4b144f221-b551e7173227b88f"
 name = "yanxu-ui"
 version = "1.1.0"
 source = "path:.."
-checksum = "d7eb8b994dc784fbf40bceaa19733f9a25f56bbb77952441df80297ab55f8987"
+checksum = "b551e7173227b88f0d2047c4dfb71cb3d876873e768bf5955ab852d63766866c"
 entry = "src/主.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
