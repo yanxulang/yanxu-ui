@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "contract": "yanxu-ui-1.0",
+  "contract": "yanxu-ui-2.0",
   "publicApi": {
-    "sha256": "345c9ea0cd6d731755a767fbf9ffa8d0b21ed1765abb6b7df27e93b106abd964",
+    "sha256": "0bc4865aa5870222c4a4ac1d1a4e4ba67e79a6ece55568b65cc558f23cbeb452",
     "declarations": 30,
     "classes": 23,
     "functions": 7,
@@ -10,7 +10,7 @@
     "methods": 375
   },
   "compatibility": {
-    "reportSha256": "7c6dd6d830e601c009a1eaaa8d206dc51ce0a193ee17549180102b180b59fca9",
+    "reportSha256": "1079ea4225b42efb7556de6c71b60e7ffb0a2e4fe25f96ae23b712f063c4e0b4",
     "baselines": [
       "0.1.0",
       "0.1.1",
@@ -27,15 +27,15 @@
     "allCompatible": true
   },
   "supplyChain": {
-    "reportSha256": "930b5ca557fc83a1113c5d11beb9b3b2b2a6277d9ff2cd93945203be09b62b35",
+    "reportSha256": "f7e842b55cff0312477d2a2316bdd79eaf1e9655324c020e466c90ca1979da87",
     "platform": {
-      "version": "1.0.0",
-      "revision": "9b6bce794a2e23fba04340f762e3d8f49a2724ff",
+      "version": "2.0.0",
+      "revision": "5171c26954dead28471ab9bd06e0ca4bdad5ed3c",
       "nativeAbi": 2
     },
     "data": {
-      "version": "1.1.2",
-      "revision": "765d9dd623db901a3e71aa4759dbcd77563cb3a9"
+      "version": "2.0.0",
+      "revision": "575a538482c7c664a1ca1836b0cd6749c0488ac6"
     },
     "ownedNativeLibraries": 0
   },
@@ -46,8 +46,8 @@
     "drawing": "1.1"
   },
   "toolchains": {
-    "minimum": "1.2.1",
-    "release": "1.2.1"
+    "minimum": "2.0.0",
+    "release": "2.0.0"
   },
   "targets": [
     "x86_64-unknown-linux-gnu",
@@ -72,7 +72,7 @@
     "yanxu-ui-{version}.toml",
     "api-v1.json"
   ],
-  "supportPolicySha256": "b2600b6aca787acb714182584f598d480d9d3b0b218cd4ee6254cac6f989bce2",
+  "supportPolicySha256": "b61639ba5ad5dc1b18e87d0ac2f8188d09679c00e1796e979e4083ac6ec59bdc",
   "licenses": [
     {
       "identifier": "Apache-2.0",

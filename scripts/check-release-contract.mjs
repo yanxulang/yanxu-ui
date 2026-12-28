@@ -77,14 +77,14 @@ if (compatibility.baselines.some((item) => item.compatible !== true)) {
 const supply = json("api/supply-chain-v1.json");
 const platform = supply.directDependencies?.find((item) => item.name === "yanxu-platform");
 const data = supply.directDependencies?.find((item) => item.name === "言据");
-if (supply.format !== 1 || supply.package !== "yanxu-ui" || supply.lock?.generator !== "1.2.1") {
+if (supply.format !== 1 || supply.package !== "yanxu-ui" || supply.lock?.generator !== "2.0.0") {
   fail("供应链报告格式、包名或最低锁生成器不一致");
 }
-if (platform?.version !== "1.0.0" || platform.revision !== "9b6bce794a2e23fba04340f762e3d8f49a2724ff" || platform.nativeAbi !== 2) {
-  fail("言台 1.0.0 来源或 ABI 不一致");
+if (platform?.version !== "2.0.0" || platform.revision !== "5171c26954dead28471ab9bd06e0ca4bdad5ed3c" || platform.nativeAbi !== 2) {
+  fail("言台 2.0.0 来源或 ABI 不一致");
 }
-if (data?.version !== "1.1.2" || data.revision !== "765d9dd623db901a3e71aa4759dbcd77563cb3a9") {
-  fail("言据 1.1.2 来源不一致");
+if (data?.version !== "2.0.0" || data.revision !== "575a538482c7c664a1ca1836b0cd6749c0488ac6") {
+  fail("言据 2.0.0 来源不一致");
 }
 if (supply.ownedNativeLibraries?.length !== 0 ||
     JSON.stringify(supply.sourcePackageImports) !== JSON.stringify(["言据", "言台"])) {
@@ -113,15 +113,15 @@ if (JSON.stringify(integrations) !== JSON.stringify(expectedIntegrations)) {
 }
 
 const manifest = text("言序.toml");
-if (!/^言序 = ">=1\.2\.1"$/m.test(manifest) ||
-    !/^言台 = .*修订 = "v1\.0\.0".*版 = "\^1\.0"/m.test(manifest) ||
-    !/^言据 = .*修订 = "765d9dd623db901a3e71aa4759dbcd77563cb3a9".*版 = "\^1\.1"/m.test(manifest)) {
+if (!/^言序 = ">=2\.0\.0"$/m.test(manifest) ||
+    !/^言台 = .*修订 = "v2\.0\.0".*版 = "\^2\.0"/m.test(manifest) ||
+    !/^言据 = .*修订 = "575a538482c7c664a1ca1836b0cd6749c0488ac6".*版 = "\^2\.0"/m.test(manifest)) {
   fail("清单工具链或依赖约束不一致");
 }
 
 const workflow = text(".github/workflows/ci.yml");
 for (const marker of [
-  "ref: v1.2.1", "发布候选演练", "YANXU_MAX_STEPS=100000000",
+  "ref: v2.0.0", "发布候选演练", "YANXU_MAX_STEPS=100000000",
   "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-apple-darwin",
   "aarch64-apple-darwin", "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc",
 ]) {
@@ -138,7 +138,7 @@ for (const file of requiredDocs) {
     fail(`缺少稳定文档 ${file}`);
   }
 }
-for (const marker of ["1.0 公开承诺", "工具链与依赖", "发布与修复", "支持边界"]) {
+for (const marker of ["2.0 公开承诺", "工具链与依赖", "发布与修复", "支持边界"]) {
   if (!text("SUPPORT.md").includes(marker)) fail(`SUPPORT.md 缺少 ${marker}`);
 }
 
@@ -149,7 +149,7 @@ const targets = [
 ];
 const report = {
   format: 1,
-  contract: "yanxu-ui-1.0",
+  contract: "yanxu-ui-2.0",
   publicApi: {
     sha256: sha256("api/api-v1.json"),
     declarations: compatibility.current.declarations,
@@ -175,7 +175,7 @@ const report = {
     accessibility: "1.0",
     drawing: "1.1",
   },
-  toolchains: { minimum: "1.2.1", release: "1.2.1" },
+  toolchains: { minimum: "2.0.0", release: "2.0.0" },
   targets,
   gates: {
     unitSuites: tests.length,

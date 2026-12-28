@@ -1,11 +1,11 @@
 # 第三方与上游依赖
 
-言界 1.0 只直接依赖：
+言界 2.0 只直接依赖：
 
 | 包 | 版本与修订 | 许可 | 用途 |
 | --- | --- | --- | --- |
-| `yanxu-platform` | 1.0.0；`9b6bce794a2e23fba04340f762e3d8f49a2724ff` | MIT OR Apache-2.0 | 平台原语、文字和绘制 |
-| `言据` | 1.1.2；`765d9dd623db901a3e71aa4759dbcd77563cb3a9` | MIT | 主题配置、模式和 JSON 转换 |
+| `yanxu-platform` | 2.0.0；`5171c26954dead28471ab9bd06e0ca4bdad5ed3c` | MIT OR Apache-2.0 | 平台原语、文字和绘制 |
+| `言据` | 2.0.0；`575a538482c7c664a1ca1836b0cd6749c0488ac6` | MIT | 主题配置、模式和 JSON 转换 |
 
 言界主体为纯言序，不直接链接其他原生库。言台的 Rust 窗口、绘制、字体和图片依赖及安全
 例外记录在言台 Release 的 `THIRD_PARTY.md`、`SECURITY.md` 和 `deny.toml` 中；发布制品的
