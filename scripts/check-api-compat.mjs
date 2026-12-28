@@ -38,9 +38,17 @@ for (let index = 2; index < process.argv.length; index += 1) {
 if (!options.current || options.baselines.length === 0) usage();
 
 function normalizeType(value, display) {
-  if (typeof display === "string") return display;
-  if (typeof value === "string") return value;
-  return value ?? "";
+  const raw = typeof display === "string" ? display : typeof value === "string" ? value : value ?? "";
+  if (typeof raw !== "string") return raw;
+  return raw
+    .split("|")
+    .map((part) => {
+      const trimmed = part.trim();
+      if (trimmed === "列") return "列<任意>";
+      if (trimmed === "典") return "典<文，任意>";
+      return trimmed;
+    })
+    .join("|");
 }
 
 function normalizeLinkName(value) {

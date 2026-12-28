@@ -89,17 +89,17 @@ const lock = read("言序.lock");
 const platformManifest = parseInlineDependency(manifest, "言台");
 const dataManifest = parseInlineDependency(manifest, "言据");
 
-if (platformManifest.包 !== "yanxu-platform" || platformManifest.修订 !== "v1.0.0" || platformManifest.版 !== "^1.0") {
-  fail("言台必须固定 v1.0.0 与 ^1.0");
+if (platformManifest.包 !== "yanxu-platform" || platformManifest.修订 !== "v2.0.0" || platformManifest.版 !== "^2.0") {
+  fail("言台必须固定 v2.0.0 与 ^2.0");
 }
-if (dataManifest.包 !== "言据" || dataManifest.修订 !== "765d9dd623db901a3e71aa4759dbcd77563cb3a9" || dataManifest.版 !== "^1.1") {
-  fail("言据必须固定已审核的 1.1.2 修订与 ^1.1");
+if (dataManifest.包 !== "言据" || dataManifest.修订 !== "575a538482c7c664a1ca1836b0cd6749c0488ac6" || dataManifest.版 !== "^2.0") {
+  fail("言据必须固定已审核的 2.0.0 修订与 ^2.0");
 }
 
 const target = lock.match(/^target\s*=\s*"([^"]+)"$/m)?.[1] ?? "";
 const generator = lock.match(/^generator\s*=\s*"([^"]+)"$/m)?.[1] ?? "";
 if (!target) fail("锁文件缺少目标");
-if (generator !== "1.2.1") fail(`公开锁必须由最低工具链 1.2.1 生成，当前为 ${generator}`);
+if (generator !== "2.0.0") fail(`公开锁必须由最低工具链 2.0.0 生成，当前为 ${generator}`);
 
 const packages = lock
   .split(/\n\[\[package\]\]\n/)
@@ -116,10 +116,10 @@ for (const item of packages) {
 }
 const platformLock = packages.find((item) => item.name === "yanxu-platform");
 const dataLock = packages.find((item) => item.name === "言据");
-if (platformLock.version !== "1.0.0" || platformLock.revision !== "9b6bce794a2e23fba04340f762e3d8f49a2724ff" || platformLock.nativeAbi !== 2) {
-  fail("言台锁必须指向已发布的 1.0.0 提交和 ABI v2");
+if (platformLock.version !== "2.0.0" || platformLock.revision !== "5171c26954dead28471ab9bd06e0ca4bdad5ed3c" || platformLock.nativeAbi !== 2) {
+  fail("言台锁必须指向已发布的 2.0.0 提交和 ABI v2");
 }
-if (dataLock.version !== "1.1.2" || dataLock.revision !== dataManifest.修订) {
+if (dataLock.version !== "2.0.0" || dataLock.revision !== dataManifest.修订) {
   fail("言据锁与清单修订不一致");
 }
 
@@ -156,7 +156,7 @@ for (const action of actions) {
 }
 
 const thirdParty = read("THIRD_PARTY.md");
-for (const expected of ["yanxu-platform", "1.0.0", "MIT OR Apache-2.0", "言据", "1.1.2", "MIT"]) {
+for (const expected of ["yanxu-platform", "2.0.0", "MIT OR Apache-2.0", "言据", "2.0.0", "MIT"]) {
   if (!thirdParty.includes(expected)) fail(`THIRD_PARTY.md 缺少 ${expected}`);
 }
 

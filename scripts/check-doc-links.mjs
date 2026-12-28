@@ -10,7 +10,7 @@ function markdownFiles(directory) {
   for (const name of readdirSync(directory)) {
     const path = join(directory, name);
     const status = statSync(path);
-    if (status.isDirectory() && name !== ".git" && name !== ".yanxu") {
+    if (status.isDirectory() && name !== ".git" && name !== ".yanxu" && name !== "target") {
       result.push(...markdownFiles(path));
     } else if (status.isFile() && name.endsWith(".md")) {
       result.push(path);

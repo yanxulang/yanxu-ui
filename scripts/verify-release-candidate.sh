@@ -108,9 +108,9 @@ do
   grep -Fx "target = \"$target\"" "$temporary/$target.example.lock" >/dev/null
   for lock in "$temporary/$target.root.lock" "$temporary/$target.example.lock"; do
     grep -Fx 'lock_version = 2' "$lock" >/dev/null
-    grep -Fx 'generator = "1.2.1"' "$lock" >/dev/null
-    grep -Fx 'revision = "9b6bce794a2e23fba04340f762e3d8f49a2724ff"' "$lock" >/dev/null
-    grep -Fx 'revision = "765d9dd623db901a3e71aa4759dbcd77563cb3a9"' "$lock" >/dev/null
+    grep -Fx 'generator = "2.0.0"' "$lock" >/dev/null
+    grep -Fx 'revision = "5171c26954dead28471ab9bd06e0ca4bdad5ed3c"' "$lock" >/dev/null
+    grep -Fx 'revision = "575a538482c7c664a1ca1836b0cd6749c0488ac6"' "$lock" >/dev/null
   done
   grep -Fx "manifest_checksum = \"$manifest_sha\"" "$temporary/$target.root.lock" >/dev/null
   grep -Fx "manifest_checksum = \"$example_manifest_sha\"" "$temporary/$target.example.lock" >/dev/null
@@ -123,7 +123,7 @@ do
   tar -xOf "$archive" "$app_root" > "$temporary/$target.yxb"
   tar -xOf "$archive" "$runtime" > "$temporary/$target.runtime"
   tar -xOf "$archive" "$app_checksum" > "$temporary/$target.sha256"
-  grep -Fx 'runtime=1.2.1' "$temporary/$target.runtime" >/dev/null
+  grep -Fx 'runtime=2.0.0' "$temporary/$target.runtime" >/dev/null
   grep -Fx "target=$target" "$temporary/$target.runtime" >/dev/null
   test "$(wc -l < "$temporary/$target.runtime" | tr -d ' ')" -eq 2
   test "$(wc -l < "$temporary/$target.sha256" | tr -d ' ')" -eq 1
